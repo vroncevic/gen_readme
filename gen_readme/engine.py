@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_readme is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,18 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from gen_readme.setup.bundle import GenReadmeBundle
 from gen_readme.setup.validator import GenReadmeBundleValidator
 from gen_readme.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_readme'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_readme'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_readme/blob/dev/LICENSE'
-__version__ = '1.1.8'
+__version__ = '1.1.9'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -94,7 +95,7 @@ class GenReadme(Base):
             )
 
             # Setting up logger for tool engine
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ gen_readme: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:
@@ -125,13 +126,14 @@ class GenReadme(Base):
                 self._logger.write_log(INFO, '✅ gen_readme: done!')
                 self._logger.write_log(INFO, '✅ gen_readme: exiting successfully!')
                 return True
-            self._logger.write_log(ERROR, '❌ gen_readme: engine not initialized!')
+
+            stdout.write('❌ gen_readme: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ gen_readme: {exc}!')
+            stdout.write(f'❌ gen_readme: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(ERROR, f'❌ gen_readme unexpected exception: {exc}!')
+            stdout.write(f'❌ gen_readme unexpected exception: {exc}!\n')
             return False

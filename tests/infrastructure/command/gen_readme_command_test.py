@@ -55,3 +55,8 @@ class TestGenReadmeCommand(unittest.TestCase):
         definition = GenReadmeCommandDefinition()
         executor = GenReadmeCommandExecutor(definition)
         self.assertTrue(isinstance(str(executor), str))
+
+    def test_executor_get_definition(self) -> None:
+        definition = GenReadmeCommandDefinition()
+        executor = GenReadmeCommandExecutor(definition)
+        self.assertEqual(executor.get_definition(), definition)
